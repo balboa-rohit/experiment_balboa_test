@@ -55,20 +55,24 @@
   .account-panel .who small{display:block;font-weight:400;color:var(--muted);font-size:13px}
   .menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:none;border-radius:8px;cursor:pointer;text-align:left;font-size:15px;color:var(--ink);text-decoration:none}
   .menu-item:hover{background:var(--purple-tint)}
+  .menu-item[hidden]{display:none}
 
   /* ---------- layout ---------- */
   .layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 76px)}
   .layout.collapsed{grid-template-columns:0 1fr}
   .sidenav{background:var(--white);border-right:1px solid var(--line);overflow:hidden}
   .sidenav ul{list-style:none;margin:0;padding:8px 0}
-  .side-link{display:flex;align-items:center;gap:12px;margin:0 0 4px;padding:14px 18px;text-decoration:none;font-size:18px;color:var(--ink);border-left:4px solid transparent}
+  .side-link{display:flex;align-items:center;gap:12px;margin:0 0 4px;padding:14px 18px;text-decoration:none;font-size:18px;color:var(--ink);border-left:4px solid transparent;white-space:nowrap}
   .side-link:hover{background:var(--purple-tint)}
   .side-link.active{background:var(--purple-tint);color:var(--purple);border-left-color:var(--purple);font-weight:600}
+  .side-link .tag{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--purple);background:var(--white);border:1px solid var(--purple-soft);border-radius:999px;padding:2px 8px}
   main{min-width:0;display:flex;flex-direction:column}
+  .view{display:flex;flex-direction:column}
+  .view[hidden]{display:none}
   .page-head{background:var(--white);padding:28px 32px 26px}
   .page-head h1{margin:0;font-size:38px;font-weight:700;letter-spacing:-.5px}
 
-  /* ---------- hero ---------- */
+  /* ---------- hero (home) ---------- */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#EFE6FA 0%,#F6F1FC 100%);padding:56px 32px 120px}
   .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:start;max-width:1200px;margin:0 auto}
   .greet h2{margin:0;font-size:21px;display:flex;align-items:center;gap:10px}
@@ -96,6 +100,80 @@
   .resources > p{margin:4px 0 36px;font-size:18px;color:#333}
   .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1400px;margin:0 auto;text-align:left}
 
+  /* ---------- explore (public, anonymous) ---------- */
+  .announce{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;background:var(--white);border-left:5px solid var(--orange);border-bottom:1px solid var(--line);padding:12px 32px;font-size:16px}
+  .announce[hidden]{display:none}
+  .announce .dot{width:26px;height:26px;border-radius:50%;background:var(--orange);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px}
+  .announce strong{font-weight:700}
+  .text-btn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .text-btn:hover{color:var(--purple)}
+
+  .x-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#EFE6FA 0%,#F6F1FC 100%);padding:56px 32px 140px}
+  .x-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;max-width:1200px;margin:0 auto}
+  .x-hero h2{margin:0 0 14px;font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-.8px}
+  .x-hero h2 b{color:var(--purple);font-weight:800}
+  .x-hero .lede{margin:0 0 26px;font-size:20px;color:#333;max-width:560px}
+  .signed-in-note{display:flex;gap:10px;align-items:flex-start;max-width:520px;margin:0 0 18px;padding:12px 14px;background:#fff;border:1px solid var(--purple-soft);border-left:4px solid var(--green);border-radius:8px;font-size:15px}
+  .signed-in-note[hidden]{display:none}
+  .lead-card{max-width:470px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:0 8px 24px rgba(109,47,174,.10)}
+  .lead-card .lead-label{margin:0 0 14px;font-weight:700;font-size:17px}
+  .lead-row{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:grid;gap:6px;font-size:14px;font-weight:600}
+  .field input,.field select{font-size:16px;padding:12px;border:1px solid #BDBDBD;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+  .field input:focus,.field select:focus{outline:2px solid var(--purple);outline-offset:0;border-color:var(--purple)}
+  .field .err{font-size:12px;color:var(--red);font-weight:600;min-height:16px}
+  .field.invalid input,.field.invalid select{border-color:var(--red)}
+  .btn{background:var(--purple);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+  .btn:hover{background:var(--purple-dark)}
+  .btn.block{width:100%;padding:15px 22px;font-size:17px}
+  .btn.ghost{background:#fff;color:var(--purple);box-shadow:inset 0 0 0 2px var(--purple)}
+  .btn.ghost:hover{background:var(--purple-tint)}
+  .btn.light{background:#fff;color:var(--ink)}
+  .btn.light:hover{background:var(--purple-tint)}
+  .lead-step[hidden]{display:none}
+  .lead-options{display:grid;gap:10px;margin-bottom:12px}
+  .lead-summary{margin:0 0 14px;font-size:15px;color:#333}
+  .visitor-chip{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;padding:6px 14px;background:#fff;border:1px solid var(--purple-soft);border-radius:999px;font-size:13px}
+  .visitor-chip .pulse{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+  .visitor-chip.anon .pulse{background:var(--orange)}
+  .visitor-chip.identified .pulse{background:var(--green)}
+  .visitor-chip .state{font-weight:700}
+  .visitor-chip code{font-size:12px;color:var(--muted);word-break:break-all}
+  .x-art{justify-self:center;width:100%;max-width:480px}
+  .x-art svg{width:100%;height:auto;display:block}
+
+  .offerings{padding:64px 32px 8px}
+  .offerings + .offerings{padding-top:44px}
+  .offerings h3{margin:0;text-align:center;font-size:30px;font-weight:800;letter-spacing:-.4px}
+  .offerings > p{margin:6px auto 0;text-align:center;font-size:18px;color:#333;max-width:720px}
+  .offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1200px;margin:28px auto 0}
+  .offer-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .offer{display:flex;gap:18px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:22px;text-decoration:none;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06);transition:border-color .15s,box-shadow .15s,transform .15s}
+  .offer:hover{border-color:var(--purple);box-shadow:0 8px 20px rgba(109,47,174,.12);transform:translateY(-1px)}
+  .offer:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+  .offer .ic{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .offer h4{margin:2px 0 4px;font-size:19px;line-height:1.3}
+  .offer p{margin:0;font-size:16px;color:#333}
+
+  .cta-band{max-width:1200px;margin:56px auto 0;width:calc(100% - 64px);background:var(--ink);color:#fff;border-radius:14px;padding:44px 32px;text-align:center;position:relative;overflow:hidden}
+  .cta-band h3{margin:0;font-size:30px;font-weight:800;letter-spacing:-.4px}
+  .cta-band p{margin:6px 0 0;font-size:18px;opacity:.85}
+  .cta-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+  .cta-choices .btn{min-width:230px}
+  .fine-print{max-width:1200px;margin:36px auto 0;padding:0 32px;font-size:13px;color:var(--muted)}
+  .fine-print p{margin:0 0 8px}
+
+  .updates{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .updates li{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:12px 14px}
+  .updates li strong{display:block;font-size:15px}
+  .updates li span{font-size:14px;color:#333}
+
+  /* ---------- page feedback ---------- */
+  .feedback{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px auto 0;padding:18px 24px;max-width:640px;background:var(--white);border:1px solid var(--line);border-radius:10px}
+  .feedback span{font-size:17px;font-weight:600}
+  .fb-btn{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border-radius:6px;border:1px solid var(--purple);background:var(--white);color:var(--purple);cursor:pointer}
+  .fb-btn:hover,.fb-btn.chosen{background:var(--purple);color:#fff}
+
   footer{margin-top:auto;padding:40px 24px 56px;text-align:center;font-size:17px;color:#333}
   footer p{margin:0 0 10px}
   footer .note{font-size:13px;color:var(--muted);margin-top:14px}
@@ -113,17 +191,10 @@
   .modal-body input,.modal-body select{font-size:16px;padding:11px 12px;border:1px solid #BDBDBD;border-radius:6px;background:#fff;color:var(--ink)}
   .modal-body input:focus,.modal-body select:focus{outline:2px solid var(--purple);outline-offset:0;border-color:var(--purple)}
   .modal-body .hint{font-size:13px;color:var(--muted);font-weight:400}
-  .modal-foot{padding:18px 26px 24px;display:flex;justify-content:flex-end}
-  .btn{background:var(--purple);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
-  .btn:hover{background:var(--purple-dark)}
+  .modal-foot{padding:18px 26px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .modal-foot .text-btn{font-size:15px}
 
-  /* ---------- page feedback ---------- */
-  .feedback{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px auto 0;padding:18px 24px;max-width:640px;background:var(--white);border:1px solid var(--line);border-radius:10px}
-  .feedback span{font-size:17px;font-weight:600}
-  .fb-btn{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border-radius:6px;border:1px solid var(--purple);background:var(--white);color:var(--purple);cursor:pointer}
-  .fb-btn:hover,.fb-btn.chosen{background:var(--purple);color:#fff}
-
-  @media (max-width:1100px){ .card-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:1100px){ .card-grid{grid-template-columns:1fr 1fr} .offer-grid.three{grid-template-columns:1fr 1fr} }
   @media (max-width:820px){
     .layout{grid-template-columns:0 1fr}
     .layout.mobile-open{grid-template-columns:240px 1fr}
@@ -134,8 +205,16 @@
     .card-grid{grid-template-columns:1fr}
     .brand .divider,.brand-title{display:none}
     .nav-link .label{display:none}
-    .page-head,.hero,.resources{padding-left:16px;padding-right:16px}
+    .page-head,.hero,.resources,.x-hero,.offerings{padding-left:16px;padding-right:16px}
+    .announce{padding:12px 16px}
     .hero-badge-left,.hero-badge-right{display:none}
+    .x-hero-grid{grid-template-columns:1fr}
+    .x-hero h2{font-size:34px}
+    .x-art{display:none}
+    .lead-card{max-width:none}
+    .offer-grid,.offer-grid.three{grid-template-columns:1fr}
+    .cta-band{width:calc(100% - 32px)}
+    .cta-choices .btn{min-width:0;width:100%}
   }
 </style>
 </head>
@@ -164,6 +243,10 @@
       </button>
       <div class="account-panel" id="account-panel" role="menu">
         <div class="who"><span id="panel-name">Guest</span><small id="panel-id">Not signed in</small></div>
+        <button class="menu-item" id="sign-in-item" role="menuitem" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+          Sign in
+        </button>
         <button class="menu-item" id="manage-profile" role="menuitem">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21.5a8.5 8.5 0 0 1 17 0" stroke-linecap="round"/></svg>
           Manage profile and account
@@ -182,9 +265,16 @@
   <aside class="sidenav" id="sidenav">
     <ul>
       <li>
-        <a class="side-link active" href="#home" id="nav-home">
+        <a class="side-link active" href="#home" id="nav-home" data-route="home">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3S5.8 8.3 2.4 11.2c-.2.2-.4.5-.4.8 0 .6.4 1 1 1h2v7c0 .6.4 1 1 1h3c.6 0 1-.4 1-1v-4h4v4c0 .6.4 1 1 1h3c.6 0 1-.4 1-1v-7h2c.6 0 1-.4 1-1 0-.3-.2-.6-.4-.8C18.2 8.3 12 3 12 3z"/></svg>
           Your home
+        </a>
+      </li>
+      <li>
+        <a class="side-link" href="#explore" id="nav-explore" data-route="explore">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M15.8 8.2l-2.1 5.5-5.5 2.1 2.1-5.5z" fill="currentColor" stroke-linejoin="round"/></svg>
+          Explore Balboa
+          <span class="tag" title="Public page: no sign-in required">Public</span>
         </a>
       </li>
     </ul>
@@ -192,70 +282,220 @@
 
   <!-- ===================== MAIN ===================== -->
   <main id="main">
-    <div class="page-head"><h1>Your Home</h1></div>
+    <div class="page-head"><h1 id="page-title">Your Home</h1></div>
 
-    <section class="hero" aria-label="Account access">
-      <div class="hero-grid">
-        <div class="greet">
-          <h2>Hi, <span id="greet-name">there</span>
-            <button class="edit-btn" id="edit-profile" aria-label="Edit profile">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg>
-            </button>
-          </h2>
-          <p>User since 2026</p>
-        </div>
-        <div class="access">
-          <h2>Manage your account access</h2>
-          <p>Manage access across organizations linked to your login credentials</p>
-          <div class="picker">
-            <select id="account-type-select" aria-label="Account type"></select>
-            <select id="account-select" aria-label="Select an account"></select>
+    <!-- =========== VIEW: HOME (signed-in) =========== -->
+    <div class="view" id="view-home" data-view="home">
+      <section class="hero" aria-label="Account access">
+        <div class="hero-grid">
+          <div class="greet">
+            <h2>Hi, <span id="greet-name">there</span>
+              <button class="edit-btn" id="edit-profile" aria-label="Edit profile">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg>
+              </button>
+            </h2>
+            <p>User since 2026</p>
+          </div>
+          <div class="access">
+            <h2>Manage your account access</h2>
+            <p>Manage access across organizations linked to your login credentials</p>
+            <div class="picker">
+              <select id="account-type-select" aria-label="Account type"></select>
+              <select id="account-select" aria-label="Select an account"></select>
+            </div>
           </div>
         </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0 80 L200 50 L380 78 L560 30 L760 70 L940 40 L1120 72 L1300 46 L1440 64 V120 H0 Z" fill="#E4D6F4"/>
+            <path d="M0 100 L240 84 L470 104 L700 86 L930 104 L1180 88 L1440 100 V120 H0 Z" fill="#D9C6EF"/>
+          </svg>
+        </div>
+        <div class="hero-badge-left" aria-hidden="true">
+          <svg width="120" height="96" viewBox="0 0 120 96">
+            <rect x="8" y="4" width="62" height="88" rx="8" fill="#171717"/>
+            <rect x="14" y="12" width="50" height="72" rx="3" fill="#fff"/>
+            <rect x="20" y="20" width="38" height="8" rx="2" fill="#6D2FAE"/>
+            <rect x="20" y="34" width="30" height="6" rx="2" fill="#E4D6F4"/>
+            <rect x="20" y="46" width="34" height="6" rx="2" fill="#E4D6F4"/>
+            <rect x="20" y="58" width="26" height="6" rx="2" fill="#E4D6F4"/>
+            <circle cx="94" cy="60" r="18" fill="#D07628"/>
+            <path d="M86 60l6 6 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hero-badge-right" aria-hidden="true">
+          <svg width="130" height="90" viewBox="0 0 130 90">
+            <rect x="6" y="56" width="18" height="30" rx="3" fill="#2073A5"/>
+            <rect x="32" y="38" width="18" height="48" rx="3" fill="#098048"/>
+            <rect x="58" y="20" width="18" height="66" rx="3" fill="#6D2FAE"/>
+            <rect x="84" y="6" width="18" height="80" rx="3" fill="#171717"/>
+            <path d="M8 46 L40 28 L66 12 L104 2" stroke="#D07628" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="resources" id="resources">
+        <h3>Need more information about Experiment Balboa?</h3>
+        <p>Get started with these access and account management resources.</p>
+        <div class="card-grid" id="card-grid"></div>
+      </section>
+
+      <section class="resources" aria-label="Page feedback" style="padding-top:0">
+        <div class="feedback" id="page-feedback">
+          <span>Was this page helpful?</span>
+          <button class="fb-btn" type="button" data-rating="Helpful">Yes</button>
+          <button class="fb-btn" type="button" data-rating="Not helpful">No</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========== VIEW: EXPLORE (public, anonymous visitors) =========== -->
+    <div class="view" id="view-explore" data-view="explore" hidden>
+
+      <!-- Announcement bar (good guide / feature tagging target) -->
+      <div class="announce" id="explore-announce" role="region" aria-label="Site announcements">
+        <span class="dot" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7v4l-2 3v1h18v-1l-2-3V9a7 7 0 0 0-7-7zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg>
+        </span>
+        <strong>New updates from Experiment Balboa</strong>
+        <button class="text-btn" id="announce-view" aria-haspopup="dialog">View updates</button>
+        <button class="text-btn" id="announce-dismiss">Dismiss</button>
       </div>
 
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-          <path d="M0 80 L200 50 L380 78 L560 30 L760 70 L940 40 L1120 72 L1300 46 L1440 64 V120 H0 Z" fill="#E4D6F4"/>
-          <path d="M0 100 L240 84 L470 104 L700 86 L930 104 L1180 88 L1440 100 V120 H0 Z" fill="#D9C6EF"/>
-        </svg>
-      </div>
-      <div class="hero-badge-left" aria-hidden="true">
-        <svg width="120" height="96" viewBox="0 0 120 96">
-          <rect x="8" y="4" width="62" height="88" rx="8" fill="#171717"/>
-          <rect x="14" y="12" width="50" height="72" rx="3" fill="#fff"/>
-          <rect x="20" y="20" width="38" height="8" rx="2" fill="#6D2FAE"/>
-          <rect x="20" y="34" width="30" height="6" rx="2" fill="#E4D6F4"/>
-          <rect x="20" y="46" width="34" height="6" rx="2" fill="#E4D6F4"/>
-          <rect x="20" y="58" width="26" height="6" rx="2" fill="#E4D6F4"/>
-          <circle cx="94" cy="60" r="18" fill="#D07628"/>
-          <path d="M86 60l6 6 10-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="hero-badge-right" aria-hidden="true">
-        <svg width="130" height="90" viewBox="0 0 130 90">
-          <rect x="6" y="56" width="18" height="30" rx="3" fill="#2073A5"/>
-          <rect x="32" y="38" width="18" height="48" rx="3" fill="#098048"/>
-          <rect x="58" y="20" width="18" height="66" rx="3" fill="#6D2FAE"/>
-          <rect x="84" y="6" width="18" height="80" rx="3" fill="#171717"/>
-          <path d="M8 46 L40 28 L66 12 L104 2" stroke="#D07628" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </section>
+      <!-- Hero with lead-starter form -->
+      <section class="x-hero" id="explore-hero" aria-label="Get started">
+        <div class="x-hero-grid">
+          <div>
+            <h2 id="explore-headline">Turn product data into <b>decisions</b> your team can act on.</h2>
+            <p class="lede">Experiment Balboa helps teams see how people use their product, guide them in the moment, and measure what changes. No account needed to look around.</p>
 
-    <section class="resources" id="resources">
-      <h3>Need more information about Experiment Balboa?</h3>
-      <p>Get started with these access and account management resources.</p>
-      <div class="card-grid" id="card-grid"></div>
-    </section>
+            <div class="signed-in-note" id="explore-signed-in" hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#098048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8 12l3 3 5-6"/></svg>
+              <div>You're signed in as <strong id="explore-signed-in-name"></strong>, so Pendo tracks this page as an identified visitor. <button class="text-btn" id="explore-preview-anon">Log out to preview as anonymous</button></div>
+            </div>
 
-    <section class="resources" aria-label="Page feedback" style="padding-top:0">
-      <div class="feedback" id="page-feedback">
-        <span>Was this page helpful?</span>
-        <button class="fb-btn" type="button" data-rating="Helpful">Yes</button>
-        <button class="fb-btn" type="button" data-rating="Not helpful">No</button>
+            <div class="lead-card" id="lead-starter" role="region" aria-live="polite">
+              <!-- step 1 -->
+              <form class="lead-step" id="lead-step-1" novalidate>
+                <p class="lead-label">Enter your info to get started.</p>
+                <div class="lead-row">
+                  <div class="field" id="field-zip">
+                    <label for="lead-zip">Zip code</label>
+                    <input id="lead-zip" name="lead-zip" type="tel" inputmode="numeric" maxlength="5" autocomplete="postal-code" aria-describedby="err-zip">
+                    <span class="err" id="err-zip"></span>
+                  </div>
+                  <div class="field" id="field-size">
+                    <label for="lead-size">Team size</label>
+                    <select id="lead-size" name="lead-size" aria-describedby="err-size">
+                      <option value="">Select</option>
+                      <option value="1-10">1 to 10</option>
+                      <option value="11-50">11 to 50</option>
+                      <option value="51-200">51 to 200</option>
+                      <option value="201+">201 or more</option>
+                    </select>
+                    <span class="err" id="err-size"></span>
+                  </div>
+                </div>
+                <div class="field" id="field-for">
+                  <label for="lead-for">Who is this for?</label>
+                  <select id="lead-for" name="lead-for" aria-describedby="err-for">
+                    <option value="">Select</option>
+                    <option value="myself">Myself</option>
+                    <option value="my-team">My team</option>
+                    <option value="my-company">My company</option>
+                    <option value="a-client">A client I support</option>
+                  </select>
+                  <span class="err" id="err-for"></span>
+                </div>
+                <button class="btn block" id="lead-submit" type="submit">Get a free quote</button>
+              </form>
+
+              <!-- step 2 -->
+              <div class="lead-step" id="lead-step-2" hidden>
+                <p class="lead-label" id="lead-step-2-title">Choose how you'd like to continue.</p>
+                <p class="lead-summary" id="lead-summary"></p>
+                <div class="lead-options" id="lead-options"></div>
+                <button class="text-btn" id="lead-back" type="button">Change your info</button>
+              </div>
+            </div>
+
+            <div class="visitor-chip" id="visitor-chip" title="What Pendo sees right now">
+              <span class="pulse" aria-hidden="true"></span>
+              <span>Pendo:</span> <span class="state" id="chip-state">Loading</span>
+              <code id="chip-id"></code>
+            </div>
+          </div>
+
+          <div class="x-art" aria-hidden="true">
+            <svg viewBox="0 0 480 400">
+              <rect x="40" y="40" width="360" height="250" rx="16" fill="#fff" stroke="#E3E3E3"/>
+              <rect x="40" y="40" width="360" height="44" rx="16" fill="#171717"/>
+              <rect x="40" y="68" width="360" height="16" fill="#171717"/>
+              <circle cx="66" cy="62" r="6" fill="#AA272C"/><circle cx="86" cy="62" r="6" fill="#D07628"/><circle cx="106" cy="62" r="6" fill="#098048"/>
+              <rect x="70" y="110" width="140" height="12" rx="4" fill="#6D2FAE"/>
+              <rect x="70" y="132" width="100" height="8" rx="4" fill="#E4D6F4"/>
+              <rect x="80" y="230" width="34" height="40" rx="4" fill="#2073A5"/>
+              <rect x="126" y="200" width="34" height="70" rx="4" fill="#098048"/>
+              <rect x="172" y="176" width="34" height="94" rx="4" fill="#6D2FAE"/>
+              <rect x="218" y="156" width="34" height="114" rx="4" fill="#171717"/>
+              <path d="M84 214 L142 182 L190 160 L240 138" stroke="#D07628" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <rect x="280" y="110" width="96" height="70" rx="10" fill="#F3EDFA"/>
+              <text x="328" y="148" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="24" font-weight="800" fill="#6D2FAE">+38%</text>
+              <rect x="300" y="160" width="56" height="6" rx="3" fill="#D9C6EF"/>
+              <rect x="280" y="196" width="96" height="74" rx="10" fill="#E2EEF6"/>
+              <circle cx="328" cy="233" r="20" fill="none" stroke="#2073A5" stroke-width="8" stroke-dasharray="90 126" transform="rotate(-90 328 233)"/>
+              <rect x="230" y="280" width="210" height="86" rx="14" fill="#6D2FAE"/>
+              <path d="M262 366 l-4 22 20-22z" fill="#6D2FAE"/>
+              <rect x="252" y="300" width="130" height="10" rx="5" fill="#fff"/>
+              <rect x="252" y="320" width="166" height="8" rx="4" fill="#C9B0E8"/>
+              <rect x="252" y="336" width="110" height="8" rx="4" fill="#C9B0E8"/>
+              <circle cx="66" cy="320" r="26" fill="#D07628"/>
+              <path d="M54 320l9 9 15-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0 80 L200 50 L380 78 L560 30 L760 70 L940 40 L1120 72 L1300 46 L1440 64 V120 H0 Z" fill="#E4D6F4"/>
+            <path d="M0 100 L240 84 L470 104 L700 86 L930 104 L1180 88 L1440 100 V120 H0 Z" fill="#D9C6EF"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Offerings (rendered from OFFERINGS below; ids and data-* stay stable for tagging) -->
+      <section class="offerings" id="offerings-core" data-section="Core">
+        <h3>Discover how Experiment Balboa can help your team</h3>
+        <p>Pick a starting point. Every plan includes onboarding with a Balboa consultant.</p>
+        <div class="offer-grid" id="offer-grid-core"></div>
+      </section>
+
+      <section class="offerings" id="offerings-partner" data-section="Partner">
+        <h3>Additional services available through a partner</h3>
+        <div class="offer-grid three" id="offer-grid-partner"></div>
+      </section>
+
+      <section class="offerings" id="offerings-enterprise" data-section="Enterprise">
+        <h3>Programs designed for large organizations</h3>
+        <div class="offer-grid" id="offer-grid-enterprise"></div>
+      </section>
+
+      <!-- CTA band -->
+      <section class="cta-band" id="explore-cta" aria-label="Next step">
+        <h3>Ready to take the next step?</h3>
+        <p>I would like help for:</p>
+        <div class="cta-choices">
+          <button class="btn light" id="cta-myself" data-cta="Myself" type="button">Myself</button>
+          <button class="btn light" id="cta-team" data-cta="My team" type="button">My team</button>
+        </div>
+      </section>
+
+      <div class="fine-print" id="explore-fine-print">
+        <p><strong>About this page.</strong> Experiment Balboa is a Balboa training sandbox. Plans, services, and quotes shown here are fictional and nothing is purchased.</p>
+        <p>This page follows the Pendo anonymous visitor standard: visitors who haven't signed in are tracked with a Pendo-generated anonymous ID. When a visitor signs in, Pendo links that activity to their identified record, provided anonymous visitor tracking is enabled for the subscription.</p>
       </div>
-    </section>
+    </div>
 
     <footer>
       <p>© 2026 Balboa. All rights reserved.</p>
@@ -271,8 +511,8 @@
 <dialog id="signin">
   <form method="dialog" id="signin-form">
     <div class="modal-head">
-      <h2>Sign in to Experiment Balboa</h2>
-      <p>Your name becomes your Pendo visitor ID, so each teammate's events stay separate.</p>
+      <h2 id="signin-title">Sign in to Experiment Balboa</h2>
+      <p id="signin-sub">Your name becomes your Pendo visitor ID, so each teammate's events stay separate.</p>
     </div>
     <div class="modal-body">
       <label>Full name
@@ -292,8 +532,30 @@
         <select id="f-account"></select>
       </label>
     </div>
-    <div class="modal-foot"><button class="btn" id="signin-submit" value="ok">Sign in</button></div>
+    <div class="modal-foot">
+      <button class="text-btn" id="continue-guest" type="button">Continue as a guest</button>
+      <button class="btn" id="signin-submit" value="ok">Sign in</button>
+    </div>
   </form>
+</dialog>
+
+<!-- ===================== UPDATES MODAL (explore announcement) ===================== -->
+<dialog id="updates">
+  <div class="modal-head">
+    <h2>Updates from Experiment Balboa</h2>
+    <p>News for everyone visiting the site, signed in or not.</p>
+  </div>
+  <div class="modal-body">
+    <ul class="updates" id="updates-list">
+      <li><strong>Scheduled maintenance</strong><span>Experiment Balboa may be briefly unavailable this Saturday between 2:00 and 4:00 AM ET.</span></li>
+      <li><strong>New: session replay walkthrough</strong><span>A short walkthrough is now in the resources on Your home.</span></li>
+      <li><strong>Try it without an account</strong><span>Explore Balboa is open to everyone. Sign in any time to save a quote.</span></li>
+    </ul>
+  </div>
+  <div class="modal-foot">
+    <button class="text-btn" id="updates-dismiss" type="button">Dismiss all updates</button>
+    <button class="btn" id="updates-close" type="button">Close</button>
+  </div>
 </dialog>
 
 <!-- =====================================================================
@@ -319,10 +581,44 @@
       linkType:'Link outside of app', icon:'handshake', tint:'#F3EDFA', color:'#6D2FAE' }
   ];
 
+  // ---- explore page offerings (fictional) ----
+  const OFFERINGS = {
+    core: [
+      { id:'product-analytics', title:'Product Analytics', body:'See which features people use, where they get stuck, and what keeps them coming back.', icon:'chart', tint:'#F3EDFA', color:'#6D2FAE' },
+      { id:'in-app-guidance', title:'In-App Guidance', body:'Walk people through new features with tooltips, banners, and walkthroughs.', icon:'guide', tint:'#FBEBDD', color:'#D07628' },
+      { id:'session-replay', title:'Session Replay', body:'Watch real sessions to understand the why behind the numbers.', icon:'play', tint:'#E2EEF6', color:'#2073A5' },
+      { id:'customer-feedback', title:'Customer Feedback', body:'Collect ideas and NPS in the product and close the loop with users.', icon:'chat', tint:'#E3F2EA', color:'#098048' },
+      { id:'onboarding-journeys', title:'Onboarding Journeys', body:'Combine in-app and email steps that get new users to value faster.', icon:'route', tint:'#F3EDFA', color:'#6D2FAE' },
+      { id:'resource-center', title:'Resource Center', body:'Give users one place for help articles, announcements, and checklists.', icon:'book', tint:'#FBEBDD', color:'#D07628' }
+    ],
+    partner: [
+      { id:'implementation-sprint', title:'Implementation Sprint', body:'A focused install and tagging engagement with a Balboa consultant.', icon:'bolt', tint:'#E2EEF6', color:'#2073A5' },
+      { id:'dashboard-design', title:'Dashboard Design', body:'Dashboards built around the questions each team asks most.', icon:'grid', tint:'#E3F2EA', color:'#098048' },
+      { id:'adoption-workshop', title:'Adoption Workshop', body:'Turn insights into a prioritized list of in-app experiments.', icon:'spark', tint:'#F3EDFA', color:'#6D2FAE' }
+    ],
+    enterprise: [
+      { id:'managed-services', title:'Managed Services', body:'An ongoing Balboa team that runs your program week to week.', icon:'users', tint:'#F3EDFA', color:'#6D2FAE' },
+      { id:'center-of-excellence', title:'Center of Excellence', body:'Standards, governance, and training so every team uses the platform the same way.', icon:'shield', tint:'#E2EEF6', color:'#2073A5' },
+      { id:'executive-readouts', title:'Executive Readouts', body:'Quarterly summaries that connect product usage to business goals.', icon:'chart', tint:'#FBEBDD', color:'#D07628' },
+      { id:'migration-support', title:'Migration Support', body:'Move from another analytics tool without losing history or momentum.', icon:'route', tint:'#E3F2EA', color:'#098048' }
+    ]
+  };
+
   const ICONS = {
     flask:'<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 15h10" stroke="currentColor" stroke-width="1.8"/>',
     key:'<circle cx="8" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11.2 11.8L20 3M16 7l2.5 2.5M18.5 4.5L21 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
-    handshake:'<path d="M2 11l4-4 4 2 3-2 4 1 5 4M2 11l5 5 2-1 2 2 2-1 2 2 2-1 2 1 3-4M9 9l-2 3a1.5 1.5 0 0 0 2.4 1.8l2.1-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>'
+    handshake:'<path d="M2 11l4-4 4 2 3-2 4 1 5 4M2 11l5 5 2-1 2 2 2-1 2 2 2-1 2 1 3-4M9 9l-2 3a1.5 1.5 0 0 0 2.4 1.8l2.1-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>',
+    chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    guide:'<path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    play:'<rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
+    chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    route:'<circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    spark:'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    users:'<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    shield:'<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
   };
 
   // ---- <eb-button>: a button inside its own shadow root (like a Salesforce lightning-button) ----
@@ -386,6 +682,10 @@
     set(v){ try { localStorage.setItem('eb-user', JSON.stringify(v)); } catch(e){} },
     clear(){ try { localStorage.removeItem('eb-user'); } catch(e){} }
   };
+  const flags = {
+    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k, v); } catch(e){} }
+  };
   const slug = (s) => 'balboa-' + (s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
   const findAccount = (type, id) => (ACCOUNTS[type] || []).find(a => a.id === id) || (ACCOUNTS[type] || [])[0];
 
@@ -410,7 +710,13 @@
   const typeOptions = Object.keys(ACCOUNTS).map(t => ({ value:t, label:t }));
   const accountOptions = (type) => (ACCOUNTS[type] || []).map(a => ({ value:a.id, label:a.name }));
 
-  // ---- Pendo identity ----
+  // ---- Pendo identity (anonymous visitor standard) ----
+  // - No signed-in user: visitor.id = '' so Pendo assigns an anonymous _PENDO_T_ ID
+  //   (kept in cookie + localStorage).
+  // - Sign in: pendo.identify() upgrades the same visitor. With "Anonymous visitor
+  //   tracking" on for the subscription, Pendo maps the anonymous history over.
+  // - Log out: pendo.clearSession() so the next visitor starts clean.
+  // - The public Explore page (#explore) never forces sign-in: use it for anonymous demos.
   let user = store.get();
   let pendoStarted = false;
 
@@ -421,16 +727,36 @@
       account: { id:acct.id, name:acct.name, account_type:user.accountType }
     };
   }
-  // No user yet: initialize anonymously (Pendo assigns a _PENDO_T_ cookie ID).
-  // Signed in: initialize with identity, or identify() to upgrade the anonymous visitor.
+  // No user: initialize with an empty visitor ID. Pendo assigns a _PENDO_T_ anonymous ID.
+  //   No account is sent for anonymous visitors.
+  // Signed in: initialize with identity, or identify() to upgrade the anonymous visitor
+  //   (Pendo maps prior anonymous activity when anonymous visitor tracking is enabled).
   function syncPendo(){
     if (!window.pendo) return;
     if (!pendoStarted){
-      window.pendo.initialize(user ? pendoIdentity() : { visitor:{ id:'' }, account:{ id:'' } });
+      const opts = user ? pendoIdentity() : { visitor:{ id:'' } };
+      opts.events = { ready: updateVisitorChip };
+      window.pendo.initialize(opts);
       pendoStarted = true;
     } else if (user) {
       window.pendo.identify(pendoIdentity());
     }
+    setTimeout(updateVisitorChip, 900);
+  }
+
+  // Shows what Pendo sees right now on the Explore page.
+  function updateVisitorChip(){
+    const chip = $('visitor-chip'); if (!chip) return;
+    const p = window.pendo;
+    let id = '', anon = !user;
+    try {
+      if (p && typeof p.getVisitorId === 'function') id = p.getVisitorId() || '';
+      if (p && typeof p.isAnonymousVisitor === 'function') anon = !!p.isAnonymousVisitor(id || undefined);
+    } catch(e){}
+    chip.classList.toggle('anon', anon);
+    chip.classList.toggle('identified', !anon);
+    $('chip-state').textContent = anon ? 'Anonymous visitor' : 'Identified visitor';
+    $('chip-id').textContent = id || (user ? user.visitorId : 'waiting for Pendo to load');
   }
 
   // ---- render ----
@@ -438,6 +764,11 @@
     $('greet-name').textContent = user ? user.name : 'there';
     $('panel-name').textContent = user ? user.name : 'Guest';
     $('panel-id').textContent = user ? user.visitorId : 'Not signed in';
+    $('sign-in-item').hidden = !!user;
+    $('manage-profile').hidden = !user;
+    $('log-out').hidden = !user;
+    $('explore-signed-in').hidden = !user;
+    $('explore-signed-in-name').textContent = user ? user.name : '';
     if (user){
       fillSelect($('account-type-select'), typeOptions, user.accountType);
       fillSelect($('account-select'), accountOptions(user.accountType), user.accountId);
@@ -449,23 +780,90 @@
     CARDS.forEach(c => { const el = document.createElement('eb-resource-card'); el._card = c; grid.appendChild(el); });
   }
 
+  function renderOfferings(){
+    const sectionNames = { core:'Core', partner:'Partner', enterprise:'Enterprise' };
+    Object.keys(OFFERINGS).forEach(key => {
+      const grid = $('offer-grid-' + key);
+      grid.innerHTML = OFFERINGS[key].map(o => `
+        <a class="offer" href="#explore" id="offer-${o.id}" data-offering="${o.title}" data-section="${sectionNames[key]}">
+          <span class="ic" style="background:${o.tint};color:${o.color}" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24">${ICONS[o.icon]}</svg>
+          </span>
+          <div>
+            <h4 class="offer-title">${o.title}</h4>
+            <p class="offer-text">${o.body}</p>
+          </div>
+        </a>`).join('');
+    });
+    document.querySelectorAll('.offer').forEach(a => a.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (typeof window.handleOfferingClick === 'function') window.handleOfferingClick(event);
+      toast('In-app page: ' + event.currentTarget.dataset.offering);
+    }));
+  }
+
+  // ---- routing (left nav) ----
+  const ROUTES = {
+    home:    { view:'view-home',    title:'Your Home',                 nav:'nav-home' },
+    explore: { view:'view-explore', title:'Explore Experiment Balboa', nav:'nav-explore' }
+  };
+  const hashName = () => location.hash.replace('#','');
+  const currentRoute = () => ROUTES[hashName()] ? hashName() : 'home';
+
+  function route(){
+    const h = hashName();
+    if (h && !ROUTES[h]) { toast('In-app page: ' + h.replace(/-/g,' ')); return; }   // in-app links keep the current view
+    const name = h || 'home';
+    const r = ROUTES[name];
+    Object.keys(ROUTES).forEach(k => {
+      $(ROUTES[k].view).hidden = (k !== name);
+      const link = $(ROUTES[k].nav);
+      link.classList.toggle('active', k === name);
+      if (k === name) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
+    });
+    $('page-title').textContent = r.title;
+    document.title = r.title + ' | Experiment Balboa';
+    $('layout').classList.remove('mobile-open');
+    window.scrollTo(0, 0);
+    if (name === 'explore') updateVisitorChip();
+    // Home is a signed-in page. Explore is public, so it never forces sign-in.
+    if (name === 'home' && !user && !$('signin').open) openSignin();
+  }
+
   // ---- sign in ----
-  function openSignin(){
+  const SIGNIN_COPY = {
+    default:{ title:'Sign in to Experiment Balboa', sub:"Your name becomes your Pendo visitor ID, so each teammate's events stay separate." },
+    quote:  { title:'Sign in to save your quote', sub:'Signing in turns your anonymous visit into an identified one, so this quote stays with you.' }
+  };
+  let signinReason = 'default';
+  function openSignin(reason){
+    signinReason = reason || 'default';
+    $('signin-title').textContent = SIGNIN_COPY[signinReason].title;
+    $('signin-sub').textContent = SIGNIN_COPY[signinReason].sub;
     fillSelect($('f-type'), typeOptions, user && user.accountType);
     fillSelect($('f-account'), accountOptions($('f-type').value), user && user.accountId);
     $('f-name').value = user ? user.name : '';
     $('f-role').value = user ? user.role : 'Internal';
     $('f-preview').textContent = slug($('f-name').value);
+    $('continue-guest').hidden = !!user;
     $('signin').showModal();
+  }
+  function continueAsGuest(){
+    $('signin').close();
+    if (currentRoute() !== 'explore') location.hash = 'explore';
+    toast('Browsing as an anonymous visitor');
   }
   $('f-name').addEventListener('input', e => $('f-preview').textContent = slug(e.target.value));
   $('f-type').addEventListener('change', e => fillSelect($('f-account'), accountOptions(e.target.value)));
-  $('signin').addEventListener('cancel', e => { if (!user) e.preventDefault(); });
+  $('signin').addEventListener('cancel', e => { if (!user) { e.preventDefault(); continueAsGuest(); } });
+  $('continue-guest').addEventListener('click', continueAsGuest);
   $('signin-form').addEventListener('submit', () => {
     const name = $('f-name').value.trim();
+    const wasAnonymous = !user;
     user = { name, visitorId:slug(name), role:$('f-role').value, accountType:$('f-type').value, accountId:$('f-account').value };
     store.set(user); renderUser(); syncPendo();
-    toast('Signed in as ' + user.visitorId);
+    if (wasAnonymous && typeof window.handleSignIn === 'function') window.handleSignIn(signinReason, currentRoute());
+    toast(signinReason === 'quote' ? 'Quote saved. Signed in as ' + user.visitorId : 'Signed in as ' + user.visitorId);
   });
 
   // ---- hero account switcher ----
@@ -474,6 +872,7 @@
     $('account-select').dispatchEvent(new Event('change'));
   });
   $('account-select').addEventListener('change', () => {
+    if (!user) return;
     user.accountType = $('account-type-select').value;
     user.accountId = $('account-select').value;
     store.set(user); syncPendo();
@@ -481,6 +880,80 @@
     if (typeof window.handleAccountSwitch === 'function') window.handleAccountSwitch(user.accountType, acct);
     toast('Switched to ' + acct.name);
   });
+
+  // ---- explore: announcement bar ----
+  const ANNOUNCE_KEY = 'eb-announce-dismissed';
+  const ANNOUNCE_COOLDOWN = 7 * 24 * 60 * 60 * 1000;   // dismissed for 7 days
+  function renderAnnounce(){
+    const at = Number(flags.get(ANNOUNCE_KEY) || 0);
+    $('explore-announce').hidden = (Date.now() - at) < ANNOUNCE_COOLDOWN;
+  }
+  function dismissAnnounce(){
+    flags.set(ANNOUNCE_KEY, String(Date.now()));
+    renderAnnounce();
+    if (typeof window.handleAnnouncement === 'function') window.handleAnnouncement('Dismissed');
+  }
+  $('announce-view').addEventListener('click', () => {
+    $('updates').showModal();
+    if (typeof window.handleAnnouncement === 'function') window.handleAnnouncement('Viewed');
+  });
+  $('announce-dismiss').addEventListener('click', dismissAnnounce);
+  $('updates-close').addEventListener('click', () => $('updates').close());
+  $('updates-dismiss').addEventListener('click', () => { $('updates').close(); dismissAnnounce(); });
+
+  // ---- explore: lead-starter quote form ----
+  const FOR_LABELS = { 'myself':'Myself', 'my-team':'My team', 'my-company':'My company', 'a-client':'A client I support' };
+  const LEAD_PATHS = {
+    'myself':     ['Talk to an expert', 'Start online'],
+    'my-team':    ['Talk to an expert', 'Start online'],
+    'my-company': ['Request a team quote'],
+    'a-client':   ['Request a partner quote']
+  };
+  let lead = null;
+
+  function setErr(fieldId, errId, msg){
+    $(fieldId).classList.toggle('invalid', !!msg);
+    $(errId).textContent = msg || '';
+  }
+  $('lead-zip').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g,'').slice(0,5); });
+  $('lead-step-1').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const zip = $('lead-zip').value.trim(), size = $('lead-size').value, forWho = $('lead-for').value;
+    setErr('field-zip','err-zip', /^\d{5}$/.test(zip) ? '' : 'Enter a 5-digit zip code.');
+    setErr('field-size','err-size', size ? '' : 'Choose a team size.');
+    setErr('field-for','err-for', forWho ? '' : 'Choose who this is for.');
+    if (!/^\d{5}$/.test(zip) || !size || !forWho) return;
+
+    lead = { zip, size, forWho };
+    if (typeof window.handleExploreQuote === 'function') window.handleExploreQuote(forWho, size);
+
+    $('lead-summary').textContent = FOR_LABELS[forWho] + ', team of ' + size.replace('-',' to ') + ', zip ' + zip + '.';
+    $('lead-options').innerHTML = LEAD_PATHS[forWho].map((p, i) =>
+      `<button type="button" class="btn ${i === 0 ? '' : 'ghost'} block lead-path" data-path="${p}">${p}</button>`).join('');
+    $('lead-step-1').hidden = true;
+    $('lead-step-2').hidden = false;
+    $('lead-options').querySelector('button').focus();
+  });
+  $('lead-options').addEventListener('click', (e) => {
+    const btn = e.target.closest('.lead-path'); if (!btn || !lead) return;
+    if (typeof window.handleQuotePath === 'function') window.handleQuotePath(btn.dataset.path, lead.forWho);
+    if (!user) openSignin('quote');                 // anonymous -> identified hand-off
+    else toast(btn.dataset.path + ': request sent for ' + user.name);
+  });
+  $('lead-back').addEventListener('click', () => {
+    $('lead-step-2').hidden = true;
+    $('lead-step-1').hidden = false;
+    $('lead-zip').focus();
+  });
+
+  // ---- explore: CTA band ----
+  ['cta-myself','cta-team'].forEach(id => $(id).addEventListener('click', (event) => {
+    if (typeof window.handleExploreCta === 'function') window.handleExploreCta(event);
+    $('lead-for').value = id === 'cta-myself' ? 'myself' : 'my-team';
+    $('lead-step-2').hidden = true; $('lead-step-1').hidden = false;
+    $('explore-hero').scrollIntoView({ behavior:'smooth' });
+    setTimeout(() => $('lead-zip').focus(), 400);
+  }));
 
   // ---- nav ----
   $('menu-toggle').addEventListener('click', () => {
@@ -494,24 +967,29 @@
     $('account-toggle').setAttribute('aria-expanded', open);
   });
   document.addEventListener('click', e => { if (!e.target.closest('.account')) $('account-panel').classList.remove('open'); });
+  $('sign-in-item').addEventListener('click', () => { $('account-panel').classList.remove('open'); openSignin(); });
   $('manage-profile').addEventListener('click', () => { $('account-panel').classList.remove('open'); openSignin(); });
-  $('edit-profile').addEventListener('click', openSignin);
-  $('log-out').addEventListener('click', () => {
+  $('edit-profile').addEventListener('click', () => openSignin());
+
+  // Log out: clear the Pendo session so the next visit starts as a new anonymous visitor,
+  // then land on the public Explore page.
+  function logOut(){
     store.clear();
     if (window.pendo && typeof window.pendo.clearSession === 'function') window.pendo.clearSession();
-    location.hash = ''; location.reload();
-  });
+    location.hash = 'explore'; location.reload();
+  }
+  $('log-out').addEventListener('click', logOut);
+  $('explore-preview-anon').addEventListener('click', logOut);
 
-  window.addEventListener('hashchange', () => {
-    const h = location.hash.replace('#','');
-    if (h && h !== 'home') toast('In-app page: ' + h.replace(/-/g,' '));
-  });
+  window.addEventListener('hashchange', route);
 
   // ---- boot ----
   renderCards();
+  renderOfferings();
+  renderAnnounce();
   renderUser();
   syncPendo();              // anonymous until the sign-in form is submitted
-  if (!user) openSignin();
+  route();                  // Home asks for sign-in; Explore stays anonymous
 </script>
 
 <!-- =====================================================================
@@ -520,6 +998,12 @@
      (<eb-resource-card> > <eb-button> > <button>), like the Salesforce
      LWC cards on a client site. Pendo feature tagging can't reliably
      reach the card title there, so these handlers send track events.
+
+     Explore page (anonymous visitors)
+     - Track events fire for anonymous visitors too. They land on the
+       _PENDO_T_ visitor and carry over when that visitor signs in.
+     - Never send personal data (zip code, name, email) as properties
+       for anonymous visitors. Send categories and bands instead.
 
      Tips
      - Use event.currentTarget, not event.target, to read data-* attributes.
@@ -544,6 +1028,10 @@
     else location.hash = link;
   }
 
+  function handleAccountSwitch(accountType, account){
+    balboaTrack('Account Switched', { accountType: accountType, accountName: account.name });
+  }
+
   // EXAMPLE: page feedback buttons (plain DOM, no shadow root)
   document.querySelectorAll('#page-feedback .fb-btn').forEach(btn => {
     btn.addEventListener('click', (event) => {
@@ -554,8 +1042,32 @@
     });
   });
 
-  function handleAccountSwitch(accountType, account){
-    balboaTrack('Account Switched', { accountType: accountType, accountName: account.name });
+  // ---- Explore page ----
+  function handleExploreQuote(coverageFor, teamSize){
+    // EXERCISE: zip code is collected but deliberately NOT sent. Keep it that way.
+    balboaTrack('Explore Quote Started', { coverageFor: coverageFor, teamSize: teamSize, sourcePage: 'Explore' });
+  }
+
+  function handleQuotePath(path, coverageFor){
+    balboaTrack('Explore Quote Path Selected', { path: path, coverageFor: coverageFor, sourcePage: 'Explore' });
+  }
+
+  function handleOfferingClick(event){
+    const { offering, section } = event.currentTarget.dataset;
+    balboaTrack('Explore Offering Click', { offering: offering, section: section, sourcePage: 'Explore' });
+  }
+
+  function handleExploreCta(event){
+    balboaTrack('Explore CTA Click', { cta: event.currentTarget.dataset.cta, sourcePage: 'Explore' });
+  }
+
+  function handleAnnouncement(action){
+    balboaTrack('Explore Announcement ' + action, { sourcePage: 'Explore' });
+  }
+
+  // Fires once when an anonymous visitor signs in (after pendo.identify()).
+  function handleSignIn(reason, page){
+    balboaTrack('Anonymous Visitor Signed In', { reason: reason, page: page });
   }
 </script>
 </body>
