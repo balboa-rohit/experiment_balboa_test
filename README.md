@@ -13,8 +13,10 @@ Balboa's training and demo sandbox for Pendo. Balboa team members edit the front
 | Cookie Consent (Demo) | `#consent` | How a consent banner passes the visitor's choice to Pendo |
 | CSP Lab (Demo) | `#csp` | How a strict vs broad Content Security Policy changes what Pendo can do |
 
-## Fire your own track events with `pendo.track()`
-No coding experience needed. You'll type one line into the browser, and Pendo records it as a track event in the Balboa Partner Sub.
+## Track events
+Everything about track events: how to fire your own with `pendo.track()` (no coding experience needed), and the events this site already sends.
+
+You'll type one line into the browser, and Pendo records it as a track event in the Balboa Partner Sub.
 
 ### What a track event is
 A track event is a named action you tell Pendo about, plus optional details called **properties**.
@@ -111,6 +113,26 @@ balboaTrack('Quote Button Clicked', { "buttonName": "Get a quote", "teamSize": 2
 
 When you're done, use Account > Log out to reset your session.
 
+### Track events this site already sends
+The site's buttons and pages send these events on their own. Look for them in the debugger as you click around, and use them as examples of good names and properties.
+
+
+| Event | Page | Properties |
+|---|---|---|
+| Home Read More Click | Home | cardTitle, linkType, sourcePage |
+| Page Feedback Click | Home | rating, sourcePage |
+| Account Switched | Home | accountType, accountName |
+| Anonymous Visitor Signed In | Any | reason, page |
+| Explore Quote Started | Explore | coverageFor, teamSize, sourcePage |
+| Explore Quote Path Selected | Explore | path, coverageFor, sourcePage |
+| Explore Offering Click | Explore | offering, section, sourcePage |
+| Explore CTA Click | Explore | cta, sourcePage |
+| Explore Announcement Viewed / Dismissed | Explore | sourcePage |
+| Cookie Consent Updated | Cookie Consent | action, categories, consentSource, consentModel, sourcePage |
+| Consent Test Event | Cookie Consent | categories, sourcePage |
+| CSP Lab Policy Tested | CSP Lab | policy (preset name only), blockedCount, featureCount, sourcePage |
+| CSP Lab Ping | csp-lab.html | policy |
+
 ## Cookie Consent demo
 The page passes the visitor's choice to Pendo as consent categories: `cookieConsentTiers` on `pendo.initialize()`, then `pendo.updateCookieConsentTiers()` when the choice changes.
 
@@ -155,24 +177,6 @@ Four columns run Pendo under different policies at once: **No CSP, Broad, Strict
 - If an ad blocker stops Pendo, the row shows **?** ("not CSP") instead of Blocked.
 - Presets use the Balboa Partner Sub hosts (subscription `5805819337834496`, US region). The app uses Standards delivery, so `data.pendo.io` isn't needed in `script-src`.
 - Test pages run Pendo as anonymous visitors. Find them in Pendo by the page URL `csp-lab.html`.
-
-## Track events
-
-| Event | Page | Properties |
-|---|---|---|
-| Home Read More Click | Home | cardTitle, linkType, sourcePage |
-| Page Feedback Click | Home | rating, sourcePage |
-| Account Switched | Home | accountType, accountName |
-| Anonymous Visitor Signed In | Any | reason, page |
-| Explore Quote Started | Explore | coverageFor, teamSize, sourcePage |
-| Explore Quote Path Selected | Explore | path, coverageFor, sourcePage |
-| Explore Offering Click | Explore | offering, section, sourcePage |
-| Explore CTA Click | Explore | cta, sourcePage |
-| Explore Announcement Viewed / Dismissed | Explore | sourcePage |
-| Cookie Consent Updated | Cookie Consent | action, categories, consentSource, consentModel, sourcePage |
-| Consent Test Event | Cookie Consent | categories, sourcePage |
-| CSP Lab Policy Tested | CSP Lab | policy (preset name only), blockedCount, featureCount, sourcePage |
-| CSP Lab Ping | csp-lab.html | policy |
 
 ## Files
 - `index.html`: the whole app (HTML, CSS and JavaScript in one file). Track event handlers live in the "TRACK EVENT PRACTICE ZONE" block at the bottom.
