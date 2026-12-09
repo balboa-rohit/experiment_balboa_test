@@ -24,6 +24,13 @@ as consent categories (`cookieConsentTiers` on `pendo.initialize()`, then `pendo
 - **Consent model:** opt-in (Pendo starts with strictly necessary only) or opt-out.
 - Until cookie consent is turned on for the app in Pendo, Pendo ignores the categories. The page lists the admin steps.
 
+## CSP Lab demo page
+Left nav > **CSP Lab** shows how a Content Security Policy changes what Pendo can do.
+- Four columns run Pendo under different policies at once: No CSP, Broad, Strict, Locked down (each column can be changed live).
+- A matrix shows which of 13 Pendo features work under each policy, with the directive that blocks each one.
+- Paste a client's CSP header to test it and get a list of sources to add, or build a Pendo-ready policy for the features a client uses (any Pendo region).
+- `csp-lab.html` is the test page each column loads. It isn't a nav page, so it has no side nav. GitHub Pages can't send headers, so it applies the policy as a `<meta>` tag (which can't test `frame-ancestors`, `report-uri`, `report-to` or `sandbox`).
+
 ## Editing
 All app code is in `index.html`. Track event handlers live in the
 "TRACK EVENT PRACTICE ZONE" block at the bottom of the file.
